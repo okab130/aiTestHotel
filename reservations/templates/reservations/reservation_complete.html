@@ -1,0 +1,39 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}予約完了 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-check-circle text-success" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
+        </svg>
+    </div>
+    <h1 class="text-success mb-4">予約が完了しました</h1>
+    <p class="lead">予約番号: <strong class="text-primary">RES-{{ reserve.reserve_id|stringformat:"06d" }}</strong></p>
+    <p>ご登録のメールアドレスに予約確認メールをお送りしました。</p>
+    
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">予約情報</h5>
+                </div>
+                <div class="card-body text-start">
+                    <p><strong>部屋番号:</strong> {{ reserve.room.room_no }}（{{ reserve.room.type }}）</p>
+                    <p><strong>予約期間:</strong> {{ reserve.reserve_start_date }} 〜 {{ reserve.reserve_end_date }}（{{ nights }}泊）</p>
+                    <p><strong>合計金額:</strong> ¥{{ total_fee|floatformat:0 }}</p>
+                    <p><strong>支払い方法:</strong> {{ reserve.get_payment_method_display }}</p>
+                    <p><strong>支払い状況:</strong> <span class="badge bg-success">支払い済み</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'my_reservations' %}" class="btn btn-primary btn-lg me-2">予約一覧を見る</a>
+        <a href="{% url 'room_search' %}" class="btn btn-outline-secondary btn-lg">空室検索に戻る</a>
+    </div>
+</div>
+{% endblock %}

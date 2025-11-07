@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホテル予約システム 画面仕様書</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .screen-container {
+            background-color: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .screen-title {
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px 20px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 6px 6px 0 0;
+        }
+        .browser-bar {
+            background-color: #e9ecef;
+            padding: 8px;
+            border-radius: 4px 4px 0 0;
+            margin-bottom: 0;
+        }
+        .browser-url {
+            background-color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .mockup-screen {
+            border: 1px solid #dee2e6;
+            border-radius: 0 0 4px 4px;
+            padding: 30px;
+            background-color: #ffffff;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #0d6efd;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .header-nav {
+            background-color: #212529;
+            color: white;
+            padding: 15px;
+            margin: -30px -30px 20px -30px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .search-result-table {
+            margin-top: 20px;
+        }
+        h2 {
+            color: #0d6efd;
+            margin-top: 40px;
+        }
+        .toc {
+            background-color: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .toc ul {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">ホテル予約システム 画面仕様書</h1>
+        
+        <div class="toc">
+            <h4>目次</h4>
+            <ul>
+                <li><a href="#screen1">1. トップページ</a></li>
+                <li><a href="#screen2">2. ログイン画面</a></li>
+                <li><a href="#screen3">3. サインイン（顧客登録）画面</a></li>
+                <li><a href="#screen4">4. パスワードリセット画面</a></li>
+                <li><a href="#screen5">5. 空室検索・一覧画面</a></li>
+                <li><a href="#screen6">6. 部屋詳細画面</a></li>
+                <li><a href="#screen7">7. 予約内容確認画面</a></li>
+                <li><a href="#screen8">8. 予約完了画面</a></li>
+                <li><a href="#screen9">9. 自身の予約一覧画面</a></li>
+                <li><a href="#screen10">10. 予約詳細・キャンセル画面</a></li>
+                <li><a href="#screen11">11. 電話予約受付画面（スタッフ）</a></li>
+            </ul>
+        </div>
+
+        <!-- 1. トップページ -->
+        <div class="screen-container" id="screen1">
+            <div class="screen-title">
+                <h3 class="mb-0">1. トップページ</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> / <br>
+                <strong>利用者:</strong> 全員 <br>
+                <strong>説明:</strong> アプリケーションの入り口。未ログイン時は予約システムの紹介とログインボタンを表示。
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="text-center py-5">
+                    <h1 class="display-4">🏨 ホテル予約システム</h1>
+                    <p class="lead mt-4">快適なご宿泊をオンラインで簡単予約</p>
+                    <div class="mt-5">
+                        <a href="#" class="btn btn-primary btn-lg me-3">ログイン</a>
+                        <a href="#" class="btn btn-outline-primary btn-lg">新規登録</a>
+                    </div>
+                    <div class="mt-5">
+                        <h4>ご利用の流れ</h4>
+                        <div class="row mt-4">
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>1. 会員登録</h5>
+                                        <p>メールアドレスで簡単登録</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>2. 空室検索</h5>
+                                        <p>日程と部屋タイプで検索</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>3. 予約確定</h5>
+                                        <p>支払い方法を選択</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>4. チェックイン</h5>
+                                        <p>当日ホテルへお越しください</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ログイン画面 -->
+        <div class="screen-container" id="screen2">
+            <div class="screen-title">
+                <h3 class="mb-0">2. ログイン画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /login/ <br>
+                <strong>利用者:</strong> 全員 <br>
+                <strong>説明:</strong> メールアドレスとパスワードでログイン。セッションタイムアウト5分。
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/login/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <h2 class="text-center mb-4">ログイン</h2>
+                        <form>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">メールアドレス <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">パスワード <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary">ログイン</button>
+                            </div>
+                            <div class="text-center">
+                                <a href="#screen4">パスワードをお忘れの方</a>
+                            </div>
+                            <hr class="my-4">
+                            <div class="text-center">
+                                <p>アカウントをお持ちでない方</p>
+                                <a href="#screen3" class="btn btn-outline-secondary">新規登録</a>
+                            </div>
+                        </form>
+                        <div class="alert alert-danger mt-3" style="display:none;">
+                            メールアドレスまたはパスワードが正しくありません
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. サインイン（顧客登録）画面 -->
+        <div class="screen-container" id="screen3">
+            <div class="screen-title">
+                <h3 class="mb-0">3. サインイン（顧客登録）画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /signin/ <br>
+                <strong>利用者:</strong> 顧客 <br>
+                <strong>必須項目:</strong> メールアドレス、パスワード、氏名、電話番号 <br>
+                <strong>任意項目:</strong> 住所、年齢
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/signin/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h2 class="text-center mb-4">新規会員登録</h2>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-email" class="form-label">メールアドレス <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="signup-email" required>
+                                    <div class="error-message" style="display:none;">正しいメールアドレスを入力してください</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-name" class="form-label">氏名 <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="signup-name" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-password" class="form-label">パスワード <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" id="signup-password" required>
+                                    <small class="text-muted">8文字以上、英数字を含む</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-password-confirm" class="form-label">パスワード（確認） <span class="text-danger">*</span></label>
+                                    <input type="password" class="form-control" id="signup-password-confirm" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-phone" class="form-label">電話番号 <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="signup-phone" placeholder="09012345678" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="signup-age" class="form-label">年齢</label>
+                                    <input type="number" class="form-control" id="signup-age">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signup-address" class="form-label">住所</label>
+                                <input type="text" class="form-control" id="signup-address">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">登録</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <a href="#screen2">ログイン画面に戻る</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. パスワードリセット画面 -->
+        <div class="screen-container" id="screen4">
+            <div class="screen-title">
+                <h3 class="mb-0">4. パスワードリセット画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /password_reset/ <br>
+                <strong>利用者:</strong> 全員 <br>
+                <strong>説明:</strong> メールアドレスを入力してリセットリンクを送信（擬似的な実装）
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/password_reset/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <h2 class="text-center mb-4">パスワードリセット</h2>
+                        <p class="text-center text-muted">ご登録のメールアドレスを入力してください。<br>パスワード再設定用のリンクをお送りします。</p>
+                        <form>
+                            <div class="mb-3">
+                                <label for="reset-email" class="form-label">メールアドレス <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="reset-email" required>
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary">リセットリンクを送信</button>
+                            </div>
+                            <div class="text-center">
+                                <a href="#screen2">ログイン画面に戻る</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 空室検索・一覧画面 -->
+        <div class="screen-container" id="screen5">
+            <div class="screen-title">
+                <h3 class="mb-0">5. 空室検索・一覧画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /rooms/search/ <br>
+                <strong>利用者:</strong> 顧客、スタッフ（ログイン必須） <br>
+                <strong>入力項目:</strong> 予約開始日（必須）、予約終了日（必須）、部屋タイプ（任意）、宿泊人数（任意） <br>
+                <strong>バリデーション:</strong> 予約開始日は当日以降、予約期間は最長30日間
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/rooms/search/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="mb-4">空室検索</h2>
+                
+                <form>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label for="check-in" class="form-label">予約開始日 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="check-in" required>
+                            <div class="error-message" style="display:none;">予約開始日は当日以降を指定してください</div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="check-out" class="form-label">予約終了日 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="check-out" required>
+                            <div class="error-message" style="display:none;">予約期間は最長30日間までです</div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="room-type" class="form-label">部屋タイプ</label>
+                            <select class="form-select" id="room-type">
+                                <option value="">すべて</option>
+                                <option value="single">シングル</option>
+                                <option value="double">ダブル</option>
+                                <option value="twin">ツイン</option>
+                                <option value="suite">スイート</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="guests" class="form-label">宿泊人数</label>
+                            <input type="number" class="form-select" id="guests" min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <button type="submit" class="btn btn-primary btn-lg">検索</button>
+                    </div>
+                </form>
+
+                <hr>
+
+                <h3 class="mb-3">検索結果</h3>
+                <p class="text-muted">2025年12月1日 〜 2025年12月3日（2泊）</p>
+                
+                <table class="table table-striped search-result-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>部屋番号</th>
+                            <th>部屋タイプ</th>
+                            <th>宿泊可能人数</th>
+                            <th>1泊料金</th>
+                            <th>合計料金</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>101</td>
+                            <td>シングル</td>
+                            <td>1名</td>
+                            <td>¥8,000</td>
+                            <td>¥16,000（2泊）</td>
+                            <td><a href="#screen6" class="btn btn-sm btn-primary">詳細を見る</a></td>
+                        </tr>
+                        <tr>
+                            <td>201</td>
+                            <td>ダブル</td>
+                            <td>2名</td>
+                            <td>¥12,000</td>
+                            <td>¥24,000（2泊）</td>
+                            <td><a href="#screen6" class="btn btn-sm btn-primary">詳細を見る</a></td>
+                        </tr>
+                        <tr>
+                            <td>301</td>
+                            <td>ツイン</td>
+                            <td>2名</td>
+                            <td>¥15,000</td>
+                            <td>¥30,000（2泊）</td>
+                            <td><a href="#screen6" class="btn btn-sm btn-primary">詳細を見る</a></td>
+                        </tr>
+                        <tr>
+                            <td>401</td>
+                            <td>スイート</td>
+                            <td>4名</td>
+                            <td>¥30,000</td>
+                            <td>¥60,000（2泊）</td>
+                            <td><a href="#screen6" class="btn btn-sm btn-primary">詳細を見る</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. 部屋詳細画面 -->
+        <div class="screen-container" id="screen6">
+            <div class="screen-title">
+                <h3 class="mb-0">6. 部屋詳細画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /rooms/&lt;room_id&gt;/ <br>
+                <strong>利用者:</strong> 顧客、スタッフ（ログイン必須） <br>
+                <strong>説明:</strong> 部屋の詳細情報を表示し、予約フォームを設置
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/rooms/101/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#screen5">空室検索</a></li>
+                        <li class="breadcrumb-item active">部屋詳細</li>
+                    </ol>
+                </nav>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="border p-3 text-center bg-light" style="height: 300px; display: flex; align-items: center; justify-content: center;">
+                            <h3 class="text-muted">部屋画像</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h2>部屋番号: 101</h2>
+                        <table class="table">
+                            <tr>
+                                <th width="30%">部屋タイプ</th>
+                                <td>シングル</td>
+                            </tr>
+                            <tr>
+                                <th>宿泊可能人数</th>
+                                <td>1名</td>
+                            </tr>
+                            <tr>
+                                <th>1泊料金</th>
+                                <td><h4 class="text-primary">¥8,000</h4></td>
+                            </tr>
+                        </table>
+                        <div class="alert alert-info">
+                            <strong>設備:</strong> Wi-Fi、エアコン、テレビ、冷蔵庫、バス・トイレ
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h3>予約情報入力</h3>
+                <form>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="reserve-start" class="form-label">予約開始日 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="reserve-start" value="2025-12-01" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="reserve-end" class="form-label">予約終了日 <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="reserve-end" value="2025-12-03" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">宿泊泊数</label>
+                            <input type="text" class="form-control" value="2泊" readonly>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>料金詳細</h5>
+                                    <p class="mb-1">1泊料金: ¥8,000 × 2泊</p>
+                                    <h4 class="text-primary">合計: ¥16,000（税・サービス料込み）</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="#screen7" class="btn btn-primary btn-lg">予約内容を確認する</a>
+                        <a href="#screen5" class="btn btn-outline-secondary">検索画面に戻る</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 7. 予約内容確認画面 -->
+        <div class="screen-container" id="screen7">
+            <div class="screen-title">
+                <h3 class="mb-0">7. 予約内容確認画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /reservations/confirm/ <br>
+                <strong>利用者:</strong> 顧客、スタッフ（ログイン必須） <br>
+                <strong>説明:</strong> 予約内容を最終確認し、支払い方法を選択して予約を確定
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/reservations/confirm/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="mb-4 text-center">予約内容確認</h2>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">予約情報</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <th width="30%">部屋番号</th>
+                                        <td>101</td>
+                                    </tr>
+                                    <tr>
+                                        <th>部屋タイプ</th>
+                                        <td>シングル</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約開始日</th>
+                                        <td>2025年12月1日</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約終了日</th>
+                                        <td>2025年12月3日</td>
+                                    </tr>
+                                    <tr>
+                                        <th>宿泊泊数</th>
+                                        <td>2泊</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">料金詳細</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <th>1泊料金</th>
+                                        <td class="text-end">¥8,000</td>
+                                    </tr>
+                                    <tr>
+                                        <th>宿泊泊数</th>
+                                        <td class="text-end">× 2泊</td>
+                                    </tr>
+                                    <tr class="table-active">
+                                        <th><h5>合計金額（税・サービス料込み）</h5></th>
+                                        <td class="text-end"><h4 class="text-primary mb-0">¥16,000</h4></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">支払い方法 <span class="text-danger">*</span></h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="credit-card" value="credit_card" checked>
+                                    <label class="form-check-label" for="credit-card">
+                                        クレジットカード
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="e-money" value="e-money">
+                                    <label class="form-check-label" for="e-money">
+                                        電子マネー
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <strong>キャンセルポリシー:</strong><br>
+                            予約開始日の24時間前までキャンセル可能です（キャンセル料無料）。<br>
+                            それ以降のキャンセルはできません。
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">予約を確定する</button>
+                            <a href="#screen6" class="btn btn-outline-secondary">戻る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. 予約完了画面 -->
+        <div class="screen-container" id="screen8">
+            <div class="screen-title">
+                <h3 class="mb-0">8. 予約完了画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /reservations/complete/ <br>
+                <strong>利用者:</strong> 顧客、スタッフ（ログイン必須） <br>
+                <strong>説明:</strong> 予約完了を表示。予約完了メールとスタッフへの通知メールを送信（擬似）
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/reservations/complete/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-check-circle text-success" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                            <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-success mb-4">予約が完了しました</h1>
+                    <p class="lead">予約番号: <strong class="text-primary">#RES-2025-001</strong></p>
+                    <p>ご登録のメールアドレスに予約確認メールをお送りしました。</p>
+                    
+                    <div class="row justify-content-center mt-5">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">予約情報</h5>
+                                </div>
+                                <div class="card-body text-start">
+                                    <p><strong>部屋番号:</strong> 101（シングル）</p>
+                                    <p><strong>予約期間:</strong> 2025年12月1日 〜 2025年12月3日（2泊）</p>
+                                    <p><strong>合計金額:</strong> ¥16,000</p>
+                                    <p><strong>支払い方法:</strong> クレジットカード</p>
+                                    <p><strong>支払い状況:</strong> <span class="badge bg-success">支払い済み</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <a href="#screen9" class="btn btn-primary btn-lg me-2">予約一覧を見る</a>
+                        <a href="#screen5" class="btn btn-outline-secondary btn-lg">空室検索に戻る</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. 自身の予約一覧画面 -->
+        <div class="screen-container" id="screen9">
+            <div class="screen-title">
+                <h3 class="mb-0">9. 自身の予約一覧画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /my/reservations/ <br>
+                <strong>利用者:</strong> 顧客（ログイン必須） <br>
+                <strong>説明:</strong> 自身の予約履歴（確定、キャンセル済み）を確認
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/my/reservations/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2 class="mb-4">予約一覧</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h5 class="card-title">予約番号: #RES-2025-001</h5>
+                                        <p class="mb-1"><strong>部屋:</strong> 101（シングル）</p>
+                                        <p class="mb-1"><strong>予約期間:</strong> 2025年12月1日 〜 2025年12月3日（2泊）</p>
+                                        <p class="mb-1"><strong>合計金額:</strong> ¥16,000</p>
+                                        <p class="mb-1"><strong>予約日:</strong> 2025年11月7日</p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="badge bg-success mb-2">確定</span><br>
+                                        <span class="badge bg-info mb-2">支払い済み</span><br>
+                                        <a href="#screen10" class="btn btn-sm btn-primary mt-2">詳細を見る</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h5 class="card-title">予約番号: #RES-2025-002</h5>
+                                        <p class="mb-1"><strong>部屋:</strong> 201（ダブル）</p>
+                                        <p class="mb-1"><strong>予約期間:</strong> 2025年12月10日 〜 2025年12月12日（2泊）</p>
+                                        <p class="mb-1"><strong>合計金額:</strong> ¥24,000</p>
+                                        <p class="mb-1"><strong>予約日:</strong> 2025年11月5日</p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="badge bg-secondary mb-2">キャンセル済み</span><br>
+                                        <a href="#screen10" class="btn btn-sm btn-outline-secondary mt-2">詳細を見る</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#screen5" class="btn btn-primary">新しい予約をする</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. 予約詳細・キャンセル画面 -->
+        <div class="screen-container" id="screen10">
+            <div class="screen-title">
+                <h3 class="mb-0">10. 予約詳細・キャンセル画面</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /my/reservations/&lt;reserve_id&gt;/ <br>
+                <strong>利用者:</strong> 顧客（ログイン必須） <br>
+                <strong>説明:</strong> 予約詳細を表示し、キャンセル操作を行う（24時間前まで）
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/my/reservations/1/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム</h4>
+                        <div class="nav-links">
+                            <a href="#screen5">空室検索</a>
+                            <a href="#screen9">予約一覧</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#screen9">予約一覧</a></li>
+                        <li class="breadcrumb-item active">予約詳細</li>
+                    </ol>
+                </nav>
+
+                <h2 class="mb-4">予約詳細</h2>
+                
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">予約情報</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <th width="30%">予約番号</th>
+                                        <td>#RES-2025-001</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約状態</th>
+                                        <td><span class="badge bg-success">確定</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th>部屋番号</th>
+                                        <td>101</td>
+                                    </tr>
+                                    <tr>
+                                        <th>部屋タイプ</th>
+                                        <td>シングル</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約開始日</th>
+                                        <td>2025年12月1日</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約終了日</th>
+                                        <td>2025年12月3日</td>
+                                    </tr>
+                                    <tr>
+                                        <th>宿泊泊数</th>
+                                        <td>2泊</td>
+                                    </tr>
+                                    <tr>
+                                        <th>予約登録日</th>
+                                        <td>2025年11月7日</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">料金・支払い情報</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <th width="30%">1泊料金</th>
+                                        <td>¥8,000</td>
+                                    </tr>
+                                    <tr>
+                                        <th>宿泊泊数</th>
+                                        <td>2泊</td>
+                                    </tr>
+                                    <tr class="table-active">
+                                        <th><strong>合計金額</strong></th>
+                                        <td><strong class="text-primary">¥16,000</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <th>支払い方法</th>
+                                        <td>クレジットカード</td>
+                                    </tr>
+                                    <tr>
+                                        <th>支払い状況</th>
+                                        <td><span class="badge bg-info">支払い済み</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th>支払い日時</th>
+                                        <td>2025年11月7日 14:30</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-header bg-warning">
+                                <h5 class="mb-0">キャンセルポリシー</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="small">予約開始日の24時間前までキャンセル可能です（キャンセル料無料）。</p>
+                                <p class="small mb-0"><strong>キャンセル期限:</strong><br>2025年11月30日 23:59まで</p>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-danger" onclick="if(confirm('本当にキャンセルしますか？')) alert('キャンセルしました')">予約をキャンセルする</button>
+                            <a href="#screen9" class="btn btn-outline-secondary">予約一覧に戻る</a>
+                        </div>
+
+                        <div class="alert alert-danger mt-3" style="display:none;">
+                            キャンセル期限を過ぎています
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. 電話予約受付画面（スタッフ） -->
+        <div class="screen-container" id="screen11">
+            <div class="screen-title">
+                <h3 class="mb-0">11. 電話予約受付画面（スタッフ）</h3>
+            </div>
+            <div class="info-box">
+                <strong>URL:</strong> /staff/reservations/ <br>
+                <strong>利用者:</strong> スタッフ（ログイン必須） <br>
+                <strong>説明:</strong> スタッフが顧客の代理で予約登録。予約ステータスはpending（保留中）で登録し、後で確定に変更
+            </div>
+            <div class="browser-bar">
+                <span class="browser-url">http://localhost:8000/staff/reservations/</span>
+            </div>
+            <div class="mockup-screen">
+                <div class="header-nav" style="background-color: #6c757d;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">🏨 ホテル予約システム（スタッフ）</h4>
+                        <div class="nav-links">
+                            <a href="#screen11">電話予約受付</a>
+                            <a href="#">チェックイン・アウト</a>
+                            <a href="#">実績確認</a>
+                            <a href="#">ログアウト</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <strong>スタッフモード:</strong> 顧客からの電話予約を受け付けます
+                </div>
+
+                <h2 class="mb-4">電話予約受付</h2>
+                
+                <form>
+                    <div class="card mb-3">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">顧客情報</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="customer-name" class="form-label">顧客名 <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="customer-name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="customer-phone" class="form-label">電話番号 <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="customer-phone" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="customer-email" class="form-label">メールアドレス</label>
+                                <input type="email" class="form-control" id="customer-email">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">予約検索</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label for="staff-checkin" class="form-label">予約開始日 <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="staff-checkin" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="staff-checkout" class="form-label">予約終了日 <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="staff-checkout" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="staff-roomtype" class="form-label">部屋タイプ</label>
+                                    <select class="form-select" id="staff-roomtype">
+                                        <option value="">すべて</option>
+                                        <option value="single">シングル</option>
+                                        <option value="double">ダブル</option>
+                                        <option value="twin">ツイン</option>
+                                        <option value="suite">スイート</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="staff-guests" class="form-label">宿泊人数</label>
+                                    <input type="number" class="form-control" id="staff-guests" min="1" value="1">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary">空室検索</button>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">検索結果</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>選択</th>
+                                        <th>部屋番号</th>
+                                        <th>部屋タイプ</th>
+                                        <th>宿泊可能人数</th>
+                                        <th>1泊料金</th>
+                                        <th>合計料金</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="radio" name="room-select" value="101"></td>
+                                        <td>101</td>
+                                        <td>シングル</td>
+                                        <td>1名</td>
+                                        <td>¥8,000</td>
+                                        <td>¥16,000（2泊）</td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="radio" name="room-select" value="201"></td>
+                                        <td>201</td>
+                                        <td>ダブル</td>
+                                        <td>2名</td>
+                                        <td>¥12,000</td>
+                                        <td>¥24,000（2泊）</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card mb-3">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">予約メモ</h5>
+                        </div>
+                        <div class="card-body">
+                            <textarea class="form-control" rows="3" placeholder="電話予約時のメモや特記事項を入力"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg">予約を仮登録（Pending）</button>
+                        <button type="button" class="btn btn-outline-secondary">クリア</button>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <strong>注意:</strong> 電話予約は「Pending（保留中）」ステータスで登録されます。顧客の支払い確認後、管理画面で「Confirmed（確定）」に変更してください。
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer class="text-center mt-5 mb-3 text-muted">
+            <p>ホテル予約システム 画面仕様書 v2.0 - 2025年11月7日作成</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

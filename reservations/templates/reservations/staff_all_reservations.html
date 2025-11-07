@@ -1,0 +1,106 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}全予約一覧（スタッフ） - ホテル予約システム{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">全予約一覧（スタッフ用）</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label for="status" class="form-label">予約状態</label>
+                <select name="status" id="status" class="form-select">
+                    <option value="">すべて</option>
+                    <option value="confirmed" {% if status_filter == 'confirmed' %}selected{% endif %}>確定</option>
+                    <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>保留中</option>
+                    <option value="canceled" {% if status_filter == 'canceled' %}selected{% endif %}>キャンセル済み</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label for="date" class="form-label">予約開始日</label>
+                <input type="date" name="date" id="date" class="form-control" value="{{ date_filter }}">
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">絞り込み</button>
+                <a href="{% url 'staff_all_reservations' %}" class="btn btn-outline-secondary">クリア</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if reserves %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>予約番号</th>
+                    <th>顧客名</th>
+                    <th>部屋</th>
+                    <th>予約期間</th>
+                    <th>泊数</th>
+                    <th>合計金額</th>
+                    <th>予約状態</th>
+                    <th>支払い状況</th>
+                    <th>予約日</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reserve in reserves %}
+                <tr>
+                    <td>RES-{{ reserve.reserve_id|stringformat:"06d" }}</td>
+                    <td>
+                        {{ reserve.customer.username }}
+                        {% if reserve.customer.customer %}
+                            <br><small class="text-muted">{{ reserve.customer.customer.name }}</small>
+                        {% endif %}
+                    </td>
+                    <td>{{ reserve.room.room_no }}（{{ reserve.room.type }}）</td>
+                    <td>
+                        {{ reserve.reserve_start_date|date:"Y/m/d" }}<br>
+                        <small class="text-muted">〜 {{ reserve.reserve_end_date|date:"Y/m/d" }}</small>
+                    </td>
+                    <td>{{ reserve.get_nights }}泊</td>
+                    <td>¥{{ reserve.get_total_fee|floatformat:0 }}</td>
+                    <td>
+                        {% if reserve.status == 'confirmed' %}
+                            <span class="badge bg-success">確定</span>
+                        {% elif reserve.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">保留中</span>
+                        {% else %}
+                            <span class="badge bg-secondary">キャンセル済み</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if reserve.is_payed %}
+                            <span class="badge bg-info">支払い済み</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">未払い</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ reserve.reserve_date|date:"Y/m/d" }}</td>
+                    <td>
+                        <a href="/admin/reservations/reserve/{{ reserve.reserve_id }}/change/" 
+                           class="btn btn-sm btn-outline-primary" target="_blank">編集</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="alert alert-info mt-3">
+        <strong>合計:</strong> {{ reserves.count }}件の予約
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        予約データがありません。
+    </div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{% url 'room_search' %}" class="btn btn-primary">空室検索</a>
+    <a href="/admin/reservations/reserve/" class="btn btn-outline-secondary" target="_blank">管理画面で詳細管理</a>
+</div>
+{% endblock %}

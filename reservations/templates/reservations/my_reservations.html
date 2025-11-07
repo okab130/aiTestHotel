@@ -1,0 +1,57 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}予約一覧 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">予約一覧</h2>
+
+{% if reserves %}
+    {% for reserve in reserves %}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">予約番号: RES-{{ reserve.reserve_id|stringformat:"06d" }}</h5>
+                            {% if reserve.customer.customer %}
+                            <p class="mb-1"><strong>顧客名:</strong> {{ reserve.customer.customer.name }}</p>
+                            <p class="mb-1"><strong>電話番号:</strong> {{ reserve.customer.customer.phone }}</p>
+                            {% endif %}
+                            <p class="mb-1"><strong>部屋:</strong> {{ reserve.room.room_no }}（{{ reserve.room.type }}）</p>
+                            <p class="mb-1"><strong>予約期間:</strong> {{ reserve.reserve_start_date }} 〜 {{ reserve.reserve_end_date }}（{{ reserve.get_nights }}泊）</p>
+                            <p class="mb-1"><strong>合計金額:</strong> ¥{{ reserve.get_total_fee|floatformat:0 }}</p>
+                            <p class="mb-1"><strong>予約日:</strong> {{ reserve.reserve_date }}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if reserve.status == 'confirmed' %}
+                                <span class="badge bg-success mb-2">確定</span><br>
+                            {% elif reserve.status == 'pending' %}
+                                <span class="badge bg-warning text-dark mb-2">保留中</span><br>
+                            {% else %}
+                                <span class="badge bg-secondary mb-2">キャンセル済み</span><br>
+                            {% endif %}
+                            
+                            {% if reserve.is_payed %}
+                                <span class="badge bg-info mb-2">支払い済み</span><br>
+                            {% endif %}
+                            
+                            <a href="{% url 'reservation_detail' reserve.reserve_id %}" 
+                               class="btn btn-sm {% if reserve.status == 'canceled' %}btn-outline-secondary{% else %}btn-primary{% endif %} mt-2">詳細を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">
+        予約履歴がありません。
+    </div>
+{% endif %}
+
+<div class="text-center mt-4">
+    <a href="{% url 'room_search' %}" class="btn btn-primary">新しい予約をする</a>
+</div>
+{% endblock %}

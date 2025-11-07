@@ -1,0 +1,17 @@
+   管理者
+
+     - メールアドレス: admin@hotel.com
+     - パスワード: admin123
+     - アクセスURL: http://127.0.
+
+   その他のアカウント
+
+   スタッフ:
+
+     - メールアドレス: staff@hotel.com
+     - パスワード: staff123
+
+   顧客:
+
+     - メールアドレス: customer@example.com
+     - パスワード: customer123

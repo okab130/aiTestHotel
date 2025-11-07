@@ -1,0 +1,40 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}ログイン - ホテル予約システム{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="text-center mb-4">ログイン</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="id_username" class="form-label">メールアドレス <span class="text-danger">*</span></label>
+                <input type="email" name="username" class="form-control" id="id_username" placeholder="example@email.com" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_password" class="form-label">パスワード <span class="text-danger">*</span></label>
+                <input type="password" name="password" class="form-control" id="id_password" required>
+            </div>
+            
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">ログイン</button>
+            </div>
+            
+            <div class="text-center">
+                <a href="{% url 'password_reset' %}">パスワードをお忘れの方</a>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="text-center">
+                <p>アカウントをお持ちでない方</p>
+                <a href="{% url 'signup' %}" class="btn btn-outline-secondary">新規登録</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

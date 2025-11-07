@@ -1,0 +1,182 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}予約詳細 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'my_reservations' %}">予約一覧</a></li>
+        <li class="breadcrumb-item active">予約詳細</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">予約詳細</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">顧客情報</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    {% if reserve.customer.customer %}
+                    <tr>
+                        <th width="30%">顧客名</th>
+                        <td>{{ reserve.customer.customer.name }}</td>
+                    </tr>
+                    <tr>
+                        <th>メールアドレス</th>
+                        <td>{{ reserve.customer.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>電話番号</th>
+                        <td>{{ reserve.customer.customer.phone }}</td>
+                    </tr>
+                    {% if reserve.customer.customer.address %}
+                    <tr>
+                        <th>住所</th>
+                        <td>{{ reserve.customer.customer.address }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if reserve.customer.customer.age %}
+                    <tr>
+                        <th>年齢</th>
+                        <td>{{ reserve.customer.customer.age }}歳</td>
+                    </tr>
+                    {% endif %}
+                    {% else %}
+                    <tr>
+                        <td colspan="2">顧客情報が登録されていません</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">予約情報</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="30%">予約番号</th>
+                        <td>RES-{{ reserve.reserve_id|stringformat:"06d" }}</td>
+                    </tr>
+                    <tr>
+                        <th>予約状態</th>
+                        <td>
+                            {% if reserve.status == 'confirmed' %}
+                                <span class="badge bg-success">確定</span>
+                            {% elif reserve.status == 'pending' %}
+                                <span class="badge bg-warning text-dark">保留中</span>
+                            {% else %}
+                                <span class="badge bg-secondary">キャンセル済み</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>部屋番号</th>
+                        <td>{{ reserve.room.room_no }}</td>
+                    </tr>
+                    <tr>
+                        <th>部屋タイプ</th>
+                        <td>{{ reserve.room.type }}</td>
+                    </tr>
+                    <tr>
+                        <th>予約開始日</th>
+                        <td>{{ reserve.reserve_start_date }}</td>
+                    </tr>
+                    <tr>
+                        <th>予約終了日</th>
+                        <td>{{ reserve.reserve_end_date }}</td>
+                    </tr>
+                    <tr>
+                        <th>宿泊泊数</th>
+                        <td>{{ nights }}泊</td>
+                    </tr>
+                    <tr>
+                        <th>予約登録日</th>
+                        <td>{{ reserve.reserve_date }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">料金・支払い情報</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="30%">1泊料金</th>
+                        <td>¥{{ reserve.room.fee|floatformat:0 }}</td>
+                    </tr>
+                    <tr>
+                        <th>宿泊泊数</th>
+                        <td>{{ nights }}泊</td>
+                    </tr>
+                    <tr class="table-active">
+                        <th><strong>合計金額</strong></th>
+                        <td><strong class="text-primary">¥{{ total_fee|floatformat:0 }}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>支払い方法</th>
+                        <td>{{ reserve.get_payment_method_display }}</td>
+                    </tr>
+                    <tr>
+                        <th>支払い状況</th>
+                        <td>
+                            {% if reserve.is_payed %}
+                                <span class="badge bg-info">支払い済み</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">未払い</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% if reserve.payment_date %}
+                    <tr>
+                        <th>支払い日時</th>
+                        <td>{{ reserve.payment_date|date:"Y年m月d日 H:i" }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        {% if reserve.status != 'canceled' %}
+        <div class="card mb-3">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">キャンセルポリシー</h5>
+            </div>
+            <div class="card-body">
+                <p class="small">予約開始日の24時間前までキャンセル可能です（キャンセル料無料）。</p>
+                <p class="small mb-0"><strong>キャンセル期限:</strong><br>{{ cancel_deadline|date:"Y年m月d日 H:i" }}まで</p>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            {% if can_cancel %}
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" name="cancel" class="btn btn-danger w-100" 
+                            onclick="return confirm('本当にキャンセルしますか？')">予約をキャンセルする</button>
+                </form>
+            {% else %}
+                <button type="button" class="btn btn-secondary" disabled>キャンセル期限を過ぎています</button>
+            {% endif %}
+            <a href="{% url 'my_reservations' %}" class="btn btn-outline-secondary">予約一覧に戻る</a>
+        </div>
+        {% else %}
+        <div class="alert alert-secondary">
+            この予約はキャンセル済みです。
+        </div>
+        <a href="{% url 'my_reservations' %}" class="btn btn-outline-secondary w-100">予約一覧に戻る</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

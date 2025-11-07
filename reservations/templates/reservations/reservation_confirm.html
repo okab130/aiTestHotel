@@ -1,0 +1,95 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}予約内容確認 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">予約内容確認</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">予約情報</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="30%">部屋番号</th>
+                        <td>{{ room.room_no }}</td>
+                    </tr>
+                    <tr>
+                        <th>部屋タイプ</th>
+                        <td>{{ room.type }}</td>
+                    </tr>
+                    <tr>
+                        <th>予約開始日</th>
+                        <td>{{ start_date }}</td>
+                    </tr>
+                    <tr>
+                        <th>予約終了日</th>
+                        <td>{{ end_date }}</td>
+                    </tr>
+                    <tr>
+                        <th>宿泊泊数</th>
+                        <td>{{ nights }}泊</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">料金詳細</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th>1泊料金</th>
+                        <td class="text-end">¥{{ room.fee|floatformat:0 }}</td>
+                    </tr>
+                    <tr>
+                        <th>宿泊泊数</th>
+                        <td class="text-end">× {{ nights }}泊</td>
+                    </tr>
+                    <tr class="table-active">
+                        <th><h5>合計金額（税・サービス料込み）</h5></th>
+                        <td class="text-end"><h4 class="text-primary mb-0">¥{{ total_fee|floatformat:0 }}</h4></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">支払い方法 <span class="text-danger">*</span></h5>
+                </div>
+                <div class="card-body">
+                    {% for radio in form.payment_method %}
+                        <div class="form-check mb-2">
+                            {{ radio.tag }}
+                            <label class="form-check-label" for="{{ radio.id_for_label }}">
+                                {{ radio.choice_label }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>キャンセルポリシー:</strong><br>
+                予約開始日の24時間前までキャンセル可能です（キャンセル料無料）。<br>
+                それ以降のキャンセルはできません。
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg">予約を確定する</button>
+                <a href="{% url 'room_detail' room.room_id %}?start_date={{ start_date }}&end_date={{ end_date }}" 
+                   class="btn btn-outline-secondary">戻る</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

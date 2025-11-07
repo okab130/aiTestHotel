@@ -1,0 +1,84 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}空室検索 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">空室検索</h2>
+
+<form method="get">
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            {{ form.reserve_start_date.label_tag }}
+            {{ form.reserve_start_date }}
+            {% if form.reserve_start_date.errors %}
+                <div class="text-danger small mt-1">{{ form.reserve_start_date.errors }}</div>
+            {% endif %}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.reserve_end_date.label_tag }}
+            {{ form.reserve_end_date }}
+            {% if form.reserve_end_date.errors %}
+                <div class="text-danger small mt-1">{{ form.reserve_end_date.errors }}</div>
+            {% endif %}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.room_type.label_tag }}
+            {{ form.room_type }}
+        </div>
+        <div class="col-md-3 mb-3">
+            {{ form.guests.label_tag }}
+            {{ form.guests }}
+        </div>
+    </div>
+    
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+    
+    <div class="mb-4">
+        <button type="submit" class="btn btn-primary btn-lg">検索</button>
+    </div>
+</form>
+
+{% if search_params %}
+    <hr>
+    <h3 class="mb-3">検索結果</h3>
+    <p class="text-muted">{{ search_params.start_date }} 〜 {{ search_params.end_date }}（{{ search_params.nights }}泊）</p>
+    
+    {% if rooms %}
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>部屋番号</th>
+                    <th>部屋タイプ</th>
+                    <th>宿泊可能人数</th>
+                    <th>1泊料金</th>
+                    <th>合計料金</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td>{{ room.room_no }}</td>
+                    <td>{{ room.type }}</td>
+                    <td>{{ room.person }}名</td>
+                    <td>¥{{ room.fee|floatformat:0 }}</td>
+                    <td>¥{{ room.total_fee|floatformat:0 }}（{{ search_params.nights }}泊）</td>
+                    <td>
+                        <a href="{% url 'room_detail' room.room_id %}?start_date={{ search_params.start_date|date:'Y-m-d' }}&end_date={{ search_params.end_date|date:'Y-m-d' }}" 
+                           class="btn btn-sm btn-primary">詳細を見る</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info">
+            条件に合う空室が見つかりませんでした。
+        </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}ホテル予約システム{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">🏨 ホテル予約システム</h1>
+    <p class="lead mt-4">快適なご宿泊をオンラインで簡単予約</p>
+    
+    <div class="mt-5">
+        {% if user.is_authenticated %}
+            <a href="{% url 'room_search' %}" class="btn btn-primary btn-lg me-3">空室検索</a>
+            <a href="{% url 'my_reservations' %}" class="btn btn-outline-primary btn-lg">予約一覧</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-3">ログイン</a>
+            <a href="{% url 'signup' %}" class="btn btn-outline-primary btn-lg">新規登録</a>
+        {% endif %}
+    </div>
+    
+    <div class="mt-5">
+        <h4>ご利用の流れ</h4>
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>1. 会員登録</h5>
+                        <p>メールアドレスで簡単登録</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>2. 空室検索</h5>
+                        <p>日程と部屋タイプで検索</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>3. 予約確定</h5>
+                        <p>支払い方法を選択</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>4. チェックイン</h5>
+                        <p>当日ホテルへお越しください</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

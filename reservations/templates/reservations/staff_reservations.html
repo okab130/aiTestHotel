@@ -1,0 +1,20 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}電話予約受付 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<div class="alert alert-info">
+    <strong>スタッフモード:</strong> 顧客からの電話予約を受け付けます
+</div>
+
+<h2 class="mb-4">電話予約受付</h2>
+
+<div class="alert alert-warning">
+    <strong>開発中:</strong> この機能は現在開発中です。管理画面（/admin/）から予約の管理を行ってください。
+</div>
+
+<div class="mt-4">
+    <a href="/admin/reservations/reserve/" class="btn btn-primary">管理画面で予約管理</a>
+    <a href="/" class="btn btn-outline-secondary">トップページへ</a>
+</div>
+{% endblock %}

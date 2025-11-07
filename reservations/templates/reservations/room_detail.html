@@ -1,0 +1,86 @@
+{% extends 'reservations/base.html' %}
+
+{% block title %}部屋詳細 - ホテル予約システム{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'room_search' %}">空室検索</a></li>
+        <li class="breadcrumb-item active">部屋詳細</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="border p-3 text-center bg-light" style="height: 300px; display: flex; align-items: center; justify-content: center;">
+            <h3 class="text-muted">部屋画像</h3>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <h2>部屋番号: {{ room.room_no }}</h2>
+        <table class="table">
+            <tr>
+                <th width="30%">部屋タイプ</th>
+                <td>{{ room.type }}</td>
+            </tr>
+            <tr>
+                <th>宿泊可能人数</th>
+                <td>{{ room.person }}名</td>
+            </tr>
+            <tr>
+                <th>1泊料金</th>
+                <td><h4 class="text-primary">¥{{ room.fee|floatformat:0 }}</h4></td>
+            </tr>
+        </table>
+        <div class="alert alert-info">
+            <strong>設備:</strong> Wi-Fi、エアコン、テレビ、冷蔵庫、バス・トイレ
+        </div>
+    </div>
+</div>
+
+{% if start_date and end_date %}
+<hr class="my-4">
+
+<h3>予約情報入力</h3>
+<form method="get" action="{% url 'reservation_confirm' %}">
+    <input type="hidden" name="room_id" value="{{ room.room_id }}">
+    
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">予約開始日</label>
+            <input type="date" class="form-control" name="start_date" value="{{ start_date }}" readonly>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">予約終了日</label>
+            <input type="date" class="form-control" name="end_date" value="{{ end_date }}" readonly>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label class="form-label">宿泊泊数</label>
+            <input type="text" class="form-control" value="{{ nights }}泊" readonly>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>料金詳細</h5>
+                    <p class="mb-1">1泊料金: ¥{{ room.fee|floatformat:0 }} × {{ nights }}泊</p>
+                    <h4 class="text-primary">合計: ¥{{ total_fee|floatformat:0 }}（税・サービス料込み）</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg">予約内容を確認する</button>
+        <a href="{% url 'room_search' %}" class="btn btn-outline-secondary">検索画面に戻る</a>
+    </div>
+</form>
+{% else %}
+<div class="alert alert-warning mt-4">
+    予約するには<a href="{% url 'room_search' %}">空室検索</a>から日程を選択してください。
+</div>
+{% endif %}
+
+{% endblock %}
